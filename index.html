@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notion Productivity Clone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+<h2>📘 My Workspace</h2>
+
+<button onclick="showPage('dashboard')">🏠 Dashboard</button>
+<button onclick="showPage('tasks')">📝 Tasks</button>
+<button onclick="showPage('pomodoro')">⏱ Pomodoro</button>
+<button onclick="showPage('calendar')">📅 Calendar</button>
+<button onclick="toggleDark()">🌙 Dark Mode</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page">
+<h1>Welcome 👋</h1>
+<p>Your productivity space</p>
+</section>
+
+<!-- TASKS -->
+<section id="tasks" class="page hidden">
+<h2>Tasks</h2>
+
+<input id="taskInput" placeholder="New task">
+<button onclick="addTask()">Add</button>
+
+<ul id="taskList"></ul>
+
+<div id="stats">
+<p>Total: <span id="totalTasks">0</span></p>
+<p>Done: <span id="completedTasks">0</span></p>
+<p>Left: <span id="remainingTasks">0</span></p>
+</div>
+</section>
+
+<!-- POMODORO -->
+<section id="pomodoro" class="page hidden">
+<h2>Pomodoro</h2>
+
+<h1 id="timer">25:00</h1>
+
+<button onclick="startTimer()">Start</button>
+<button onclick="pauseTimer()">Pause</button>
+<button onclick="resetTimer()">Reset</button>
+
+<p>Sessions: <span id="sessions">0</span></p>
+</section>
+
+<!-- CALENDAR -->
+<section id="calendar" class="page hidden">
+<h2>Calendar</h2>
+
+<input type="date" id="selectedDate">
+<button onclick="saveDate()">Save</button>
+
+<p id="dateOutput"></p>
+</section>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
